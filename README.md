@@ -24,8 +24,8 @@ CDN から読む場合は、必ずバージョンと `integrity` を付けてく
 
 ```html
 <script defer crossorigin="anonymous"
-  src="https://cdn.jsdelivr.net/gh/szne/pray-button@v1.0.0/pray-button.js"
-  integrity="sha384-s5kfXzBBB09Qy+NvTRckza3VrBmJ1SC1tYpIxn1zvzAGwHtafW8Fp+N2LBKvK0WB"></script>
+  src="https://cdn.jsdelivr.net/gh/szne/pray-button@v1.1.0/pray-button.js"
+  integrity="sha384-k486vueYMW0CWqYIrBLaNb2FLF4V3SRlJnLP4wjYT7RSwPAJ/MhSfXqTSz1OhVlG"></script>
 ```
 
 ## 引数
@@ -39,7 +39,7 @@ CDN から読む場合は、必ずバージョンと `integrity` を付けてく
 | `emoji` | 🙏 | ボタンの絵文字 |
 | `label` | なし | 絵文字の隣の文字 |
 | `burst` | `emoji` と同じ | 湧く絵文字。複数書くとランダムに混ざり、重ねて書くと出やすくなる（`🙏🙏🙏🎉`） |
-| `effect` | `float` | 湧き方。`float`（ふわふわ）/ `fountain`（噴水）/ `bubble`（泡）/ `giant`（巨大） |
+| `effect` | `float` | 湧き方。`float`（ふわふわ）/ `fountain`（下から噴水）/ `fountain-sides`（左右から噴水）/ `bubble`（泡）/ `giant`（巨大） |
 | `amount` | 8 | 1回に湧く数（1〜50） |
 | `api` | なし | カウンターの URL。省略すると数えない |
 | `key` | ページのパス | 何の数か |
@@ -62,7 +62,7 @@ OS で「視差効果を減らす」を設定している人には、絵文字�
 
 `<pray-button>` には、一度でも押すと `data-pressed`、数を取得している間は `data-loading` が付きます。押すたびに `pray` イベント（`event.detail.presses` は、その人がこのページで押した回数）も出ます。
 
-## たくさん押してくれた人に何か出す
+## たくさん押してくれた人に、支援のお願いなどを出す
 
 `data-pray-after="回数"` の要素は、その人がそれだけ押すと現れます。複数あれば、届いた中で一番大きいものだけを出します。
 

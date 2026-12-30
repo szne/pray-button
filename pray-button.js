@@ -46,6 +46,19 @@
     animation.onfinish = animation.oncancel = () => el.remove()
   }
 
+  // 画面の下の (x, h + 50) から噴き上がり、横に drift だけ進んで落ちる
+  const launch = (emoji, h, x, drift) => {
+    const peak = random(0.5, 0.95) * h
+    const spin = random(-360, 360)
+    const frames = Array.from({ length: 21 }, (_, i) => {
+      const t = i / 20
+      return { transform: at(x + drift * t, h + 50 - peak * 4 * t * (1 - t), `rotate(${spin * t}deg)`), opacity: 1 }
+    })
+    spawn(emoji, random(24, 48), frames, { duration: random(1500, 2300), delay: random(0, 200) })
+  }
+
+  let fromLeft = false
+
   // 新しい湧き方はここに関数を1つ足すだけ。w, h は画面の大きさ
   const effects = {
     // ふわふわ昇る
@@ -64,16 +77,17 @@
       })
     },
 
-    // 下の中央から噴き上がって落ちる
+    // 下の中央から噴き上がる
     fountain(emoji, w, h) {
-      const drift = random(-0.4, 0.4) * w
-      const peak = random(0.5, 0.95) * h
-      const spin = random(-360, 360)
-      const frames = Array.from({ length: 21 }, (_, i) => {
-        const t = i / 20
-        return { transform: at(w / 2 + drift * t, h + 50 - peak * 4 * t * (1 - t), `rotate(${spin * t}deg)`), opacity: 1 }
-      })
-      spawn(emoji, random(24, 48), frames, { duration: random(1500, 2300), delay: random(0, 200) })
+      launch(emoji, h, w / 2, random(-0.4, 0.4) * w)
+    },
+
+    // 左右の下の角から、交互に内側へ噴き上がる
+    'fountain-sides'(emoji, w, h) {
+      fromLeft = !fromLeft
+      const drift = random(0.15, 0.65) * w
+      if (fromLeft) launch(emoji, h, -20, drift)
+      else launch(emoji, h, w + 20, -drift)
     },
 
     // 泡のようにふくらみながら昇って、はじける

@@ -40,7 +40,8 @@
     <fieldset class="effects">
       <legend>湧き方</legend>
       <label><input type="radio" name="hero-effect" value="float" checked><span>ふわふわ</span></label>
-      <label><input type="radio" name="hero-effect" value="fountain"><span>噴水</span></label>
+      <label><input type="radio" name="hero-effect" value="fountain"><span>噴水（下）</span></label>
+      <label><input type="radio" name="hero-effect" value="fountain-sides"><span>噴水（左右）</span></label>
       <label><input type="radio" name="hero-effect" value="bubble"><span>泡</span></label>
       <label><input type="radio" name="hero-effect" value="giant"><span>巨大</span></label>
     </fieldset>
@@ -57,7 +58,8 @@
         <label>湧き方
           <select name="effect">
             <option value="float">float（ふわふわ）</option>
-            <option value="fountain" selected>fountain（噴水）</option>
+            <option value="fountain" selected>fountain（噴水・下から）</option>
+            <option value="fountain-sides">fountain-sides（噴水・左右から）</option>
             <option value="bubble">bubble（泡）</option>
             <option value="giant">giant（巨大）</option>
           </select>
@@ -73,6 +75,37 @@
       </div>
     </div>
     <p class="note">湧く絵文字は、同じものを重ねて書くと出やすくなります（🙏🙏🙏🎉 なら、🎉はたまに）。</p>
+  </section>
+
+  <section id="support">
+    <h2>たくさん押してくれた人に、支援のお願い</h2>
+    <p>何回も押す人は、きっと気に入ってくれた人です。決めた回数になったら、お礼や支援ページへのリンクをそっと出せます。出たあとも、そのまま押し続けられます。</p>
+    <div class="support">
+      <div class="support-stage">
+        <pray-button burst="☕🙏" effect="fountain-sides">
+          <button class="sample-pill">🙏 よかった</button>
+          <div class="support-message" role="status">
+            <p class="hint">10回押してみてください</p>
+            <p data-pray-after="5" hidden>ありがとうございます！</p>
+            <p data-pray-after="10" hidden>
+              そんなに押してくれるなら… <a href="#support">☕ コーヒーをおごる（見本）</a>
+            </p>
+          </div>
+        </pray-button>
+      </div>
+      <pre><code>&lt;pray-button burst="☕🙏" effect="fountain-sides"&gt;
+  &lt;button&gt;🙏 よかった&lt;/button&gt;
+
+  &lt;p data-pray-after="5" hidden&gt;
+    ありがとうございます！
+  &lt;/p&gt;
+  &lt;p data-pray-after="10" hidden&gt;
+    そんなに押してくれるなら…
+    &lt;a href="支援ページのURL"&gt;☕ コーヒーをおごる&lt;/a&gt;
+  &lt;/p&gt;
+&lt;/pray-button&gt;</code></pre>
+    </div>
+    <p class="note">リンク先は Ko-fi でも、感想フォームでも、何でもかまいません。<code>data-pray-close</code> を付けた閉じるボタンを中に置くと、閉じた人には30日間出しません。</p>
   </section>
 
   <section>

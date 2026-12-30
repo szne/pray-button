@@ -49,12 +49,20 @@ pre { margin: 0; padding: 1rem 1.25rem; background: #15263d; color: #e4eef8; ove
 .copy { border: 0; padding: .8rem; background: var(--accent); color: #15263d; font-weight: 700; }
 .note { font-size: .875rem; }
 
+.support { display: grid; grid-template-columns: 1fr 1.25fr; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); overflow: hidden; margin: 1.5rem 0 1rem; }
+.support pre { min-width: 0; }
+.support-stage { display: grid; place-items: center; text-align: center; padding: 2rem 1.25rem; }
+.support-message { min-height: 4.5rem; padding-top: 1rem; }
+.support-message p { margin: 0; color: var(--ink); }
+.support-message a { display: inline-block; }
+pray-button[data-pressed] .hint { visibility: hidden; height: 0; }
+
 .samples { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; margin-top: 1.5rem; }
 .sample-square { padding: .6rem 1.1rem; border: 2px solid var(--ink); border-radius: .25rem; background: none; font-weight: 700; }
 .sample-link { padding: .5rem 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: .25em; }
 .sample-pill { padding: .7rem 1.5rem; border: 0; border-radius: 99px; background: #b3261e; color: #fff; font-weight: 700; }
 footer { padding: 2rem; text-align: center; font-size: .875rem; }
 @media (max-width: 44rem) {
-  .maker { grid-template-columns: 1fr; }
+  .maker, .support { grid-template-columns: 1fr; }
   .result { border-left: 0; border-top: 1px solid var(--line); }
 }
