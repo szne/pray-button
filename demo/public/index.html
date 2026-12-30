@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>pray-button｜押すと🙏が湧くボタン</title>
+<meta name="description" content="サイトに貼るだけで、押すと画面の下から絵文字が湧くボタン。何回でも押せます。">
+<link rel="canonical" href="https://pray.szn.jp/">
+<meta property="og:title" content="pray-button｜押すと🙏が湧くボタン">
+<meta property="og:description" content="サイトに貼るだけ。何回でも押せます。">
+<meta property="og:url" content="https://pray.szn.jp/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙏</text></svg>">
+<link rel="stylesheet" href="/demo.css">
+<script src="/pray-button.js" defer></script>
+<script src="/demo.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>押すと、🙏が湧く。</h1>
+    <p>サイトに貼るだけのボタンです。何回でも押せます。</p>
+
+    <pray-button id="hero" api="/pray" key="demo" effect="float">
+      <button class="big">
+        <span class="big-emoji">🙏</span>
+        <span class="big-count" data-pray-count></span>
+      </button>
+      <div class="messages" role="status">
+        <p data-pray-after="10" hidden>ありがとうございます！</p>
+        <p data-pray-after="30" hidden>そんなに押してくれるんですか</p>
+        <p data-pray-after="60" hidden>もう十分伝わってます…！</p>
+        <p data-pray-after="100" hidden>
+          100回も。<a href="https://github.com/szne/pray-button">GitHubに⭐</a>もらえたら成仏します
+          <button data-pray-close aria-label="閉じる">×</button>
+        </p>
+      </div>
+    </pray-button>
+
+    <fieldset class="effects">
+      <legend>湧き方</legend>
+      <label><input type="radio" name="hero-effect" value="float" checked><span>ふわふわ</span></label>
+      <label><input type="radio" name="hero-effect" value="fountain"><span>噴水</span></label>
+      <label><input type="radio" name="hero-effect" value="bubble"><span>泡</span></label>
+      <label><input type="radio" name="hero-effect" value="giant"><span>巨大</span></label>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>自分用に作る</h2>
+    <p>変えるとボタンとコードに反映されます。</p>
+    <div class="maker">
+      <form id="maker">
+        <label>ボタンの絵文字 <input name="emoji" value="❤️" maxlength="16" autocomplete="off"></label>
+        <label>隣の文字 <input name="label" value="いいね" maxlength="40" autocomplete="off"></label>
+        <label>湧く絵文字 <input name="burst" value="🎉🙏🙌👍" maxlength="100" autocomplete="off"></label>
+        <label>湧き方
+          <select name="effect">
+            <option value="float">float（ふわふわ）</option>
+            <option value="fountain" selected>fountain（噴水）</option>
+            <option value="bubble">bubble（泡）</option>
+            <option value="giant">giant（巨大）</option>
+          </select>
+        </label>
+        <label>1回に湧く数 <output name="amount-text">8</output>
+          <input name="amount" type="range" min="1" max="30" value="8">
+        </label>
+      </form>
+      <div class="result">
+        <div class="stage" id="stage"></div>
+        <pre><code id="code"></code></pre>
+        <button class="copy" id="copy">コードをコピー</button>
+      </div>
+    </div>
+    <p class="note">湧く絵文字は、同じものを重ねて書くと出やすくなります（🙏🙏🙏🎉 なら、🎉はたまに）。</p>
+  </section>
+
+  <section>
+    <h2>見た目は自由</h2>
+    <p>中に <code>&lt;button&gt;</code> を書けば、それがそのまま使われます。クラスには触らないので、Tailwind でもふつうの CSS でも、サイトのほかのボタンと揃えられます。</p>
+    <div class="samples">
+      <pray-button burst="👍" effect="fountain"><button class="sample-square">👍 役に立った</button></pray-button>
+      <pray-button burst="☕🍩" effect="bubble"><button class="sample-link">おつかれさまを送る</button></pray-button>
+      <pray-button burst="🎉🎊✨" effect="fountain" amount="16"><button class="sample-pill">お祝いする 🎉</button></pray-button>
+    </div>
+  </section>
+
+  <section>
+    <h2>数えるかどうかも自由</h2>
+    <p><code>api</code> を書かなければ、サーバーなしで演出だけ動きます。数えたいときは、小さなカウンターを自分のサイトに置きます。押した数は数秒ぶんまとめて送るので、連打されても通信は増えません。</p>
+    <p><a href="https://github.com/szne/pray-button">使い方とソースコード（GitHub）</a></p>
+  </section>
+</main>
+<footer><a href="https://szn.jp">suzune</a></footer>
+</body>
+</html>

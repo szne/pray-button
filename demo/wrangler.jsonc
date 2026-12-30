@@ -1,0 +1,19 @@
+// pray.szn.jp（デモ）と szn.jp/pray（suzune のサイト）用。自分で立てるときは ../server/ を使う。
+{
+  "name": "pray",
+  "main": "../server/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "pray.szn.jp", "custom_domain": true },
+    { "pattern": "szn.jp/pray*", "zone_name": "szn.jp" }
+  ],
+  "build": { "command": "rm -rf dist && cp -R public dist && cp ../pray-button.js dist/" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/pray"] },
+  "vars": {
+    "KEYS": "demo test szn.jp works/hansho works/my-trademark works/soranda works/szn-jp",
+    "ORIGINS": ""
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "pray", "database_id": "f309f69f-7e7a-48f2-9d71-c5f47d960cb1" }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "7291", "simple": { "limit": 60, "period": 60 } }]
+}

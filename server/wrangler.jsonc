@@ -1,0 +1,22 @@
+{
+  "name": "pray",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+
+  // 自分のサイトの /pray だけをこの Worker に流す。example.com を書き換える
+  "routes": [{ "pattern": "example.com/pray*", "zone_name": "example.com" }],
+
+  "vars": {
+    // 数えてよい key（空白かカンマ区切り）。ここにないものは受け付けない
+    "KEYS": "top",
+    // 別のドメインからも使うときだけ書く（例: "https://blog.example.com"）
+    "ORIGINS": ""
+  },
+
+  // npx wrangler d1 create pray で表示された ID に書き換える
+  "d1_databases": [{ "binding": "DB", "database_name": "pray", "database_id": "00000000-0000-0000-0000-000000000000" }],
+
+  // 1つの IP から1分に60回まで
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "7291", "simple": { "limit": 60, "period": 60 } }]
+}
