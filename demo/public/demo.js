@@ -38,3 +38,20 @@ $('#copy').addEventListener('click', async (event) => {
   }
   setTimeout(() => (button.textContent = 'コードをコピー'), 2000)
 })
+
+// OS の共有画面を開く。使えないブラウザではリンクをコピーする
+$('#share').addEventListener('click', async (event) => {
+  const button = event.currentTarget
+  const url = 'https://pray.szn.jp/'
+  if (navigator.share) {
+    await navigator.share({ title: 'pray-button', text: '押すと🙏が湧くボタン', url }).catch(() => {}) // キャンセルも来る
+    return
+  }
+  try {
+    await navigator.clipboard.writeText(url)
+    button.textContent = 'リンクをコピーしました'
+  } catch {
+    button.textContent = 'コピーできませんでした'
+  }
+  setTimeout(() => (button.textContent = 'シェアする'), 2000)
+})

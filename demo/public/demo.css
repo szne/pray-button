@@ -38,6 +38,10 @@ button { cursor: pointer; }
 .effects input:checked + span { background: var(--ink); color: var(--ground); border-color: var(--ink); }
 .effects input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 3px; }
 
+.share { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.25rem; margin-top: 2rem; }
+.share button { padding: .5rem 1.4rem; border: 0; border-radius: 99px; background: var(--ink); color: var(--ground); font-weight: 700; }
+.share a { padding: .4rem 0; }
+
 .maker { display: grid; grid-template-columns: 1fr 1.25fr; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); overflow: hidden; margin: 1.5rem 0 1rem; }
 form { display: grid; gap: 1rem; padding: 1.5rem; align-content: start; }
 form label { display: block; font-size: .875rem; }
